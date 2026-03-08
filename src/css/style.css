@@ -1,0 +1,263 @@
+/* ============================================
+   VIDA ADULTA — Main Stylesheet
+   Curso gratuito de formación para la vida adulta en España
+   ============================================ */
+
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('./components.css');
+
+/* ---- Page-specific styles ---- */
+
+/* Block overview pages */
+.block-header {
+  padding: var(--space-12) 0 var(--space-8);
+  text-align: center;
+}
+
+.block-header__icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+  font-size: var(--font-size-2xl);
+}
+
+.block-header--emprendimiento .block-header__icon { background: var(--color-emprendimiento-light); }
+.block-header--vivienda .block-header__icon { background: var(--color-vivienda-light); }
+.block-header--salud .block-header__icon { background: var(--color-salud-light); }
+.block-header--etica .block-header__icon { background: var(--color-etica-light); }
+
+.block-header__title {
+  margin-bottom: var(--space-4);
+}
+
+.block-header__desc {
+  color: var(--color-neutral-600);
+  max-width: 50ch;
+  margin-inline: auto;
+  line-height: var(--line-height-relaxed);
+}
+
+/* Module list */
+.module-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.module-card {
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.module-card__header {
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-neutral-50);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.module-card__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.module-card__meta {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+}
+
+.module-card__lessons {
+  padding: var(--space-2);
+}
+
+/* Stats row */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-8) 0;
+}
+
+@media (min-width: 768px) {
+  .stats-row { grid-template-columns: repeat(4, 1fr); }
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat__number {
+  display: block;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary-700);
+  line-height: 1;
+}
+
+.stat__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-600);
+  margin-top: var(--space-1);
+}
+
+/* Features section */
+.features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .features { grid-template-columns: repeat(3, 1fr); }
+}
+
+.feature {
+  text-align: center;
+  padding: var(--space-6);
+}
+
+.feature__icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-100);
+  color: var(--color-primary-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--space-4);
+  font-size: var(--font-size-xl);
+}
+
+.feature__title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-2);
+}
+
+.feature__desc {
+  color: var(--color-neutral-600);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+}
+
+/* Roadmap / Steps */
+.roadmap {
+  position: relative;
+  padding-left: var(--space-8);
+}
+
+.roadmap::before {
+  content: '';
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-neutral-200);
+}
+
+.roadmap__step {
+  position: relative;
+  padding-bottom: var(--space-8);
+}
+
+.roadmap__step::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--space-8) + 0.625rem);
+  top: 0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-600);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px var(--color-primary-200);
+}
+
+.roadmap__step-title {
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-2);
+}
+
+.roadmap__step-desc {
+  font-size: var(--font-size-sm);
+  color: var(--color-neutral-600);
+}
+
+/* Resource grid */
+.resource-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  color: inherit;
+  transition: all var(--transition-fast);
+}
+
+.resource-card:hover {
+  background: var(--color-neutral-50);
+  box-shadow: var(--shadow-sm);
+}
+
+.resource-card__icon {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--color-accent-100);
+  color: var(--color-accent-700);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resource-card__title {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-1);
+}
+
+.resource-card__type {
+  font-size: var(--font-size-xs);
+  color: var(--color-neutral-500);
+}
+
+/* Print styles */
+@media print {
+  .site-header,
+  .site-footer,
+  .nav-toggle,
+  .main-nav,
+  .btn,
+  .search-box {
+    display: none !important;
+  }
+
+  body {
+    font-size: 12pt;
+    color: #000;
+    background: #fff;
+  }
+
+  a { color: #000; text-decoration: underline; }
+
+  .container { max-width: 100%; padding: 0; }
+
+  .lesson-layout { display: block; }
+  .lesson-sidebar { display: none; }
+}
